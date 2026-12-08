@@ -61,13 +61,65 @@ const laptop = (alt, src, large, placeholder) => ({
   textures: [{ srcSet: `${src} 1280w, ${large} 1920w`, placeholder }],
 });
 
-// Os sistemas, na ordem em que aparecem. Cada botão abre o sistema no ar.
+// Os sistemas, na ordem em que aparecem: primeiro os feitos para clientes, por último os
+// projetos próprios do dono (Aluga RV e Repara RV). Cada botão abre o sistema no ar.
 const PROJETOS = [
+  {
+    id: 'gestao',
+    title: 'CricasTech Aluguel',
+    label: 'Sistema para clientes',
+    description:
+      'Gestão de kitnets, flats e salas comerciais: contratos, cobranças e atrasos, conta de luz de cada unidade, manutenção e o dinheiro do mês, no celular ou no computador. Em uso por uma empresa de aluguel em Goiânia.',
+    buttonText: 'Testar grátis',
+    buttonLink: 'https://gestao.cricas.com.br/conheca',
+    model: laptop('Página do sistema CricasTech Aluguel', gestao, gestaoLarge, gestaoPlaceholder),
+  },
+  {
+    id: 'instareplay',
+    title: 'InstaReplay',
+    label: 'Sistema para clientes',
+    description:
+      'Replays para arenas esportivas: os lances ficam gravados em vídeo e o jogador encontra, assiste e compartilha os melhores momentos da partida pelo celular.',
+    buttonText: 'Ver o sistema',
+    buttonLink: 'https://instareplay.com.br',
+    model: laptop('Página do InstaReplay', instareplay, instareplayLarge, instareplayPlaceholder),
+  },
+  {
+    id: 'garagem',
+    title: 'CricasTech Garagem',
+    label: 'Sistema para clientes',
+    description:
+      'Sistema para garagens e lojas de seminovos: estoque, tabela FIPE, gastos de cada carro, consignados, IPVA e quanto cada veículo do pátio está dando de lucro.',
+    buttonText: 'Testar grátis',
+    buttonLink: 'https://garagem.cricas.com.br/conheca',
+    model: laptop('Página do sistema CricasTech Garagem', garagem, garagemLarge, garagemPlaceholder),
+  },
+  {
+    id: 'relata',
+    title: 'Relata: entrevistas com IA',
+    label: 'Sistema para clientes',
+    description:
+      'O RH grava a entrevista presencial e a IA transcreve e monta o resumo do candidato, com o trecho da fala que comprova cada ponto. Avisa pergunta proibida por lei e segue a LGPD. A decisão continua com o RH.',
+    buttonText: 'Testar grátis',
+    buttonLink: 'https://relata.cricas.com.br',
+    model: laptop('Página do Relata, entrevistas com IA', relata, relataLarge, relataPlaceholder),
+  },
+  {
+    id: 'aluga-rv',
+    title: 'Aluga RV',
+    label: 'Projeto próprio',
+    description:
+      'Projeto meu, que eu mesmo toco em Rio Verde. Vitrine de imóveis para alugar em Rio Verde: mapa interativo, filtro por bairro, tipo de imóvel e quanto a pessoa pode pagar por mês, com anúncios de corretores e proprietários.',
+    buttonText: 'Ver o site',
+    buttonLink: 'https://alugarv.com.br',
+    model: laptop('Página inicial do Aluga RV', aluga, alugaLarge, alugaPlaceholder),
+  },
   {
     id: 'repara-rv',
     title: 'Repara RV',
+    label: 'Projeto próprio',
     description:
-      'App que conecta moradores de Rio Verde a técnicos de reparo: o cliente pede pelo celular, o técnico mais perto aceita e o cliente acompanha a chegada no mapa. Chat, pagamento por Pix e painel completo da operação.',
+      'Projeto meu, que eu mesmo toco em Rio Verde. App que conecta moradores de Rio Verde a técnicos de reparo: o cliente pede pelo celular, o técnico mais perto aceita e o cliente acompanha a chegada no mapa. Chat, pagamento por Pix e painel completo da operação.',
     buttonText: 'Ver o app',
     buttonLink: 'https://repararv.com',
     model: {
@@ -81,51 +133,6 @@ const PROJETOS = [
         },
       ],
     },
-  },
-  {
-    id: 'gestao',
-    title: 'CricasTech Aluguel',
-    description:
-      'Gestão de kitnets, flats e salas comerciais: contratos, cobranças e atrasos, conta de luz de cada unidade, manutenção e o dinheiro do mês, no celular ou no computador.',
-    buttonText: 'Testar grátis',
-    buttonLink: 'https://gestao.cricas.com.br/conheca',
-    model: laptop('Página do sistema CricasTech Aluguel', gestao, gestaoLarge, gestaoPlaceholder),
-  },
-  {
-    id: 'garagem',
-    title: 'CricasTech Garagem',
-    description:
-      'Sistema para garagens e lojas de seminovos: estoque, tabela FIPE, gastos de cada carro, consignados, IPVA e quanto cada veículo do pátio está dando de lucro.',
-    buttonText: 'Testar grátis',
-    buttonLink: 'https://garagem.cricas.com.br/conheca',
-    model: laptop('Página do sistema CricasTech Garagem', garagem, garagemLarge, garagemPlaceholder),
-  },
-  {
-    id: 'relata',
-    title: 'Relata: entrevistas com IA',
-    description:
-      'O RH grava a entrevista presencial e a IA transcreve e monta o resumo do candidato, com o trecho da fala que comprova cada ponto. Avisa pergunta proibida por lei e segue a LGPD. A decisão continua com o RH.',
-    buttonText: 'Testar grátis',
-    buttonLink: 'https://relata.cricas.com.br',
-    model: laptop('Página do Relata, entrevistas com IA', relata, relataLarge, relataPlaceholder),
-  },
-  {
-    id: 'aluga-rv',
-    title: 'Aluga RV',
-    description:
-      'Vitrine de imóveis para alugar em Rio Verde: mapa interativo, filtro por bairro, tipo de imóvel e quanto a pessoa pode pagar por mês, com anúncios de corretores e proprietários.',
-    buttonText: 'Ver o site',
-    buttonLink: 'https://alugarv.com.br',
-    model: laptop('Página inicial do Aluga RV', aluga, alugaLarge, alugaPlaceholder),
-  },
-  {
-    id: 'instareplay',
-    title: 'InstaReplay',
-    description:
-      'Replays para arenas esportivas: os lances ficam gravados em vídeo e o jogador encontra, assiste e compartilha os melhores momentos da partida pelo celular.',
-    buttonText: 'Ver o sistema',
-    buttonLink: 'https://instareplay.com.br',
-    model: laptop('Página do InstaReplay', instareplay, instareplayLarge, instareplayPlaceholder),
   },
 ];
 
@@ -189,6 +196,7 @@ export const Home = () => {
             sectionRef={ref}
             visible={visibleSections.includes(ref.current)}
             index={i + 1}
+            label={projeto.label}
             title={projeto.title}
             description={projeto.description}
             buttonText={projeto.buttonText}

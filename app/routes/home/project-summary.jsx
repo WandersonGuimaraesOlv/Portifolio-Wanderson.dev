@@ -23,6 +23,7 @@ export function ProjectSummary({
   visible: sectionVisible,
   sectionRef,
   index,
+  label,
   title,
   description,
   model,
@@ -74,7 +75,7 @@ export function ProjectSummary({
             collapseDelay={1000}
           />
           <span className={styles.indexNumber} data-visible={visible}>
-            {indexText}
+            {label ? `${indexText} · ${label}` : indexText}
           </span>
         </div>
         <Heading
