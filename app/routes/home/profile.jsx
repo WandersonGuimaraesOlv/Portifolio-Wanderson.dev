@@ -29,7 +29,9 @@ const ProfileText = ({ visible, titleId }) => (
       que utilizo, confira minha <Link href="/uses">página de tecnologias</Link>.
     </Text>
     <Text className={styles.description} data-visible={visible} size="l" as="p">
-      Menos trabalho manual. Mais tecnologia trabalhando para você.
+      Pela CricasTech, desenvolvo sistemas sob medida para negócios de verdade: os projetos
+      acima estão no ar e sendo usados. Também monto planilhas de gestão para quem ainda não
+      precisa de um sistema. Menos trabalho manual. Mais tecnologia trabalhando para você.
     </Text>
     <Text className={styles.description} data-visible={visible} size="l" as="p">
       Fale comigo pelo WhatsApp, apresente sua rotina e seus desafios. Juntos podemos identificar oportunidades para automatizar processos, aplicar Inteligência Artificial e desenvolver soluções simples, práticas e eficientes para o seu dia a dia. 🚀

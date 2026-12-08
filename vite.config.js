@@ -19,13 +19,19 @@ export default defineConfig({
   server: {
     port: 7777,
   },
+  // Só no modo local sem o workerd: o servidor do Node usa a versão do React que tem
+  // renderToReadableStream (a mesma API que a Cloudflare usa)
+  ...(process.env.SEM_WORKERD
+    ? { ssr: { resolve: { externalConditions: ['workerd', 'worker'] } } }
+    : {}),
   plugins: [
     mdx({
       rehypePlugins: [[rehypeImgSize, { dir: 'public' }], rehypeSlug, rehypePrism],
       remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter],
       providerImportSource: '@mdx-js/react',
     }),
-    remixCloudflareDevProxy(),
+    // SEM_WORKERD=1: o Windows deste PC bloqueia o workerd; roda o build sem o proxy local
+    ...(process.env.SEM_WORKERD ? [] : [remixCloudflareDevProxy()]),
     remix({
       routes(defineRoutes) {
         return defineRoutes(route => {

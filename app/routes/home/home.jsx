@@ -1,21 +1,30 @@
-import gamestackTexture2Large from '~/assets/gamestack-list-large.jpg';
-import gamestackTexture2Placeholder from '~/assets/gamestack-list-placeholder.jpg';
-import gamestackTexture2 from '~/assets/gamestack-list.jpg';
-import gamestackTextureLarge from '~/assets/gamestack-login-large.jpg';
-import gamestackTexturePlaceholder from '~/assets/gamestack-login-placeholder.jpg';
-import gamestackTexture from '~/assets/gamestack-login.jpg';
-import sliceTextureLarge from '~/assets/slice-app-large.jpg';
-import sliceTexturePlaceholder from '~/assets/slice-app-placeholder.jpg';
-import sliceTexture from '~/assets/slice-app.jpg';
-import sprTextureLarge from '~/assets/spr-lesson-builder-dark-large.jpg';
-import sprTexturePlaceholder from '~/assets/spr-lesson-builder-dark-placeholder.jpg';
-import sprTexture from '~/assets/spr-lesson-builder-dark.jpg';
+import alugaLarge from '~/assets/projetos/aluga-large.jpg';
+import alugaPlaceholder from '~/assets/projetos/aluga-placeholder.jpg';
+import aluga from '~/assets/projetos/aluga.jpg';
+import garagemLarge from '~/assets/projetos/garagem-large.jpg';
+import garagemPlaceholder from '~/assets/projetos/garagem-placeholder.jpg';
+import garagem from '~/assets/projetos/garagem.jpg';
+import gestaoLarge from '~/assets/projetos/gestao-large.jpg';
+import gestaoPlaceholder from '~/assets/projetos/gestao-placeholder.jpg';
+import gestao from '~/assets/projetos/gestao.jpg';
+import instareplayLarge from '~/assets/projetos/instareplay-large.jpg';
+import instareplayPlaceholder from '~/assets/projetos/instareplay-placeholder.jpg';
+import instareplay from '~/assets/projetos/instareplay.jpg';
+import relataLarge from '~/assets/projetos/relata-large.jpg';
+import relataPlaceholder from '~/assets/projetos/relata-placeholder.jpg';
+import relata from '~/assets/projetos/relata.jpg';
+import reparaHomeLarge from '~/assets/projetos/repara-home-large.jpg';
+import reparaHomePlaceholder from '~/assets/projetos/repara-home-placeholder.jpg';
+import reparaHome from '~/assets/projetos/repara-home.jpg';
+import reparaTecnicoLarge from '~/assets/projetos/repara-tecnico-large.jpg';
+import reparaTecnicoPlaceholder from '~/assets/projetos/repara-tecnico-placeholder.jpg';
+import reparaTecnico from '~/assets/projetos/repara-tecnico.jpg';
 import { Footer } from '~/components/footer';
 import { baseMeta } from '~/utils/meta';
 import { Intro } from './intro';
 import { Profile } from './profile';
 import { ProjectSummary } from './project-summary';
-import { useEffect, useRef, useState } from 'react';
+import { createRef, useEffect, useRef, useState } from 'react';
 import config from '~/config.json';
 import styles from './home.module.css';
 
@@ -42,21 +51,93 @@ export const links = () => {
 export const meta = () => {
   return baseMeta({
     title: 'Resolvendo problemas através da tecnologia',
-    description: `Portfólio de ${config.name} — analista de TI focado em infraestrutura, redes, suporte corporativo e automações de processos com Python e n8n.`,
+    description: `Portfólio de ${config.name}: sistemas sob medida para negócios de verdade. Apps, gestão de aluguéis, lojas de veículos, RH com IA e replays esportivos.`,
   });
 };
+
+const laptop = (alt, src, large, placeholder) => ({
+  type: 'laptop',
+  alt,
+  textures: [{ srcSet: `${src} 1280w, ${large} 1920w`, placeholder }],
+});
+
+// Os sistemas, na ordem em que aparecem. Cada botão abre o sistema no ar.
+const PROJETOS = [
+  {
+    id: 'repara-rv',
+    title: 'Repara RV',
+    description:
+      'App que conecta moradores de Rio Verde a técnicos de reparo: o cliente pede pelo celular, o técnico mais perto aceita e o cliente acompanha a chegada no mapa. Chat, pagamento por Pix e painel completo da operação.',
+    buttonText: 'Ver o app',
+    buttonLink: 'https://repararv.com',
+    model: {
+      type: 'phone',
+      alt: 'Telas do app Repara RV no celular',
+      textures: [
+        { srcSet: `${reparaHome} 375w, ${reparaHomeLarge} 750w`, placeholder: reparaHomePlaceholder },
+        {
+          srcSet: `${reparaTecnico} 375w, ${reparaTecnicoLarge} 750w`,
+          placeholder: reparaTecnicoPlaceholder,
+        },
+      ],
+    },
+  },
+  {
+    id: 'gestao',
+    title: 'CricasTech Aluguel',
+    description:
+      'Gestão de kitnets, flats e salas comerciais: contratos, cobranças e atrasos, conta de luz de cada unidade, manutenção e o dinheiro do mês, no celular ou no computador.',
+    buttonText: 'Testar grátis',
+    buttonLink: 'https://gestao.cricas.com.br/conheca',
+    model: laptop('Página do sistema CricasTech Aluguel', gestao, gestaoLarge, gestaoPlaceholder),
+  },
+  {
+    id: 'garagem',
+    title: 'CricasTech Garagem',
+    description:
+      'Sistema para garagens e lojas de seminovos: estoque, tabela FIPE, gastos de cada carro, consignados, IPVA e quanto cada veículo do pátio está dando de lucro.',
+    buttonText: 'Testar grátis',
+    buttonLink: 'https://garagem.cricas.com.br/conheca',
+    model: laptop('Página do sistema CricasTech Garagem', garagem, garagemLarge, garagemPlaceholder),
+  },
+  {
+    id: 'relata',
+    title: 'Relata: entrevistas com IA',
+    description:
+      'O RH grava a entrevista presencial e a IA transcreve e monta o resumo do candidato, com o trecho da fala que comprova cada ponto. Avisa pergunta proibida por lei e segue a LGPD. A decisão continua com o RH.',
+    buttonText: 'Testar grátis',
+    buttonLink: 'https://relata.cricas.com.br',
+    model: laptop('Página do Relata, entrevistas com IA', relata, relataLarge, relataPlaceholder),
+  },
+  {
+    id: 'aluga-rv',
+    title: 'Aluga RV',
+    description:
+      'Vitrine de imóveis para alugar em Rio Verde: mapa interativo, filtro por bairro, tipo de imóvel e quanto a pessoa pode pagar por mês, com anúncios de corretores e proprietários.',
+    buttonText: 'Ver o site',
+    buttonLink: 'https://alugarv.com.br',
+    model: laptop('Página inicial do Aluga RV', aluga, alugaLarge, alugaPlaceholder),
+  },
+  {
+    id: 'instareplay',
+    title: 'InstaReplay',
+    description:
+      'Replays para arenas esportivas: os lances ficam gravados em vídeo e o jogador encontra, assiste e compartilha os melhores momentos da partida pelo celular.',
+    buttonText: 'Ver o sistema',
+    buttonLink: 'https://instareplay.com.br',
+    model: laptop('Página do InstaReplay', instareplay, instareplayLarge, instareplayPlaceholder),
+  },
+];
 
 export const Home = () => {
   const [visibleSections, setVisibleSections] = useState([]);
   const [scrollIndicatorHidden, setScrollIndicatorHidden] = useState(false);
   const intro = useRef();
-  const projectOne = useRef();
-  const projectTwo = useRef();
-  const projectThree = useRef();
+  const projectRefs = useRef(PROJETOS.map(() => createRef()));
   const details = useRef();
 
   useEffect(() => {
-    const sections = [intro, projectOne, projectTwo, projectThree, details];
+    const sections = [intro, ...projectRefs.current, details];
 
     const sectionObserver = new IntersectionObserver(
       (entries, observer) => {
@@ -98,71 +179,24 @@ export const Home = () => {
         sectionRef={intro}
         scrollIndicatorHidden={scrollIndicatorHidden}
       />
-      <ProjectSummary
-        id="project-1"
-        sectionRef={projectOne}
-        visible={visibleSections.includes(projectOne.current)}
-        index={1}
-        title="Automações com Python & n8n"
-        description="Criação de automações, aplicações e integrações que eliminam retrabalho, economizam tempo e tornam o dia a dia mais eficiente."
-        buttonText="Ver projeto"
-        buttonLink="/projects/automations"
-        model={{
-          type: 'laptop',
-          alt: 'Workflow de automação n8n e scripts Python',
-          textures: [
-            {
-              srcSet: `${sprTexture} 1280w, ${sprTextureLarge} 2560w`,
-              placeholder: sprTexturePlaceholder,
-            },
-          ],
-        }}
-      />
-      <ProjectSummary
-        id="project-2"
-        alternate
-        sectionRef={projectTwo}
-        visible={visibleSections.includes(projectTwo.current)}
-        index={2}
-        title="Integração PIX - Zanthus PDV"
-        description="Implantação e integração do método de pagamento PIX no PDV, modernizando o fluxo de caixa."
-        buttonText="Ver projeto"
-        buttonLink="/projects/pix-integration"
-        model={{
-          type: 'phone',
-          alt: 'Tela de pagamento PIX integrado',
-          textures: [
-            {
-              srcSet: `${gamestackTexture} 375w, ${gamestackTextureLarge} 750w`,
-              placeholder: gamestackTexturePlaceholder,
-            },
-            {
-              srcSet: `${gamestackTexture2} 375w, ${gamestackTexture2Large} 750w`,
-              placeholder: gamestackTexture2Placeholder,
-            },
-          ],
-        }}
-      />
-      <ProjectSummary
-        id="project-3"
-        sectionRef={projectThree}
-        visible={visibleSections.includes(projectThree.current)}
-        index={3}
-        title="Infraestrutura que acompanha o crescimento do seu negócio"
-        description="Além de automação e desenvolvimento, também possuo ampla experiência em infraestrutura de TI. Desde correções de falhas até projetos de modernização de redes, ajudo empresas a garantir mais estabilidade, segurança e desempenho."
-        buttonText="Ver projeto"
-        buttonLink="/projects/network"
-        model={{
-          type: 'laptop',
-          alt: 'Dashboard de monitoramento da rede de fibra óptica',
-          textures: [
-            {
-              srcSet: `${sliceTexture} 800w, ${sliceTextureLarge} 1920w`,
-              placeholder: sliceTexturePlaceholder,
-            },
-          ],
-        }}
-      />
+      {PROJETOS.map((projeto, i) => {
+        const ref = projectRefs.current[i];
+        return (
+          <ProjectSummary
+            key={projeto.id}
+            id={`project-${i + 1}`}
+            alternate={i % 2 === 1}
+            sectionRef={ref}
+            visible={visibleSections.includes(ref.current)}
+            index={i + 1}
+            title={projeto.title}
+            description={projeto.description}
+            buttonText={projeto.buttonText}
+            buttonLink={projeto.buttonLink}
+            model={projeto.model}
+          />
+        );
+      })}
       <Profile
         sectionRef={details}
         visible={visibleSections.includes(details.current)}
